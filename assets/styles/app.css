@@ -1,3 +1,108 @@
-body {
-    background-color: skyblue;
+/* Keep CSS minimal; most styling is done via Tailwind classes in Twig. */
+
+html {
+    scroll-behavior: smooth;
 }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Small utility for Symfony form error lists when rendered without custom theme */
+.form-error-message {
+    color: #b91c1c; /* red-700 */
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+}
+
+/* Styles utilitaires pour le hero */
+.hero-overlay {
+    background: linear-gradient(180deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.35) 40%, rgba(255,255,255,0.7) 100%);
+}
+
+/* Logo */
+.site-logo {
+    width: 36px;
+    height: 36px;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.site-logo:hover {
+    opacity: 0.8;
+}
+
+/* Links */
+a {
+    transition: color 0.2s ease-in-out;
+}
+
+/* Form inputs - smooth transitions */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="number"],
+textarea,
+select {
+    transition: all 0.2s ease-in-out;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    box-shadow: none;
+}
+
+/* Buttons */
+button {
+    transition: all 0.2s ease-in-out;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Cards */
+.card {
+    transition: all 0.2s ease-in-out;
+    border-color: #e2e8f0;
+}
+
+.card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Image optimization for destinations */
+img {
+    display: block;
+}
+
+/* Destination cards with image overlays */
+.destination-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.destination-image {
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform;
+}
+
+/* Smooth page transitions */
+main {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(2px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+

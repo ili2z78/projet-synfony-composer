@@ -1,0 +1,202 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}SkyAir - Voyagez simplement{% endblock %}
+
+{% block body %}
+    <!-- Hero Section full-bleed sous la navbar -->
+    <section class="relative w-full">
+        <div class="relative h-[62vh] w-full bg-center bg-cover" style="background-image: url('{{ asset('images/hero.jpg') }}');">
+            <!-- Overlay gradient pour améliorer la lisibilité du texte -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/30 to-black/50"></div>
+        </div>
+
+        <!-- Avion dans le ciel (svg) positionné en haut-centre, juste en dessous de la navbar -->
+        <div class="absolute inset-x-0 top-6 flex justify-center pointer-events-none">
+            <svg class="h-20 w-auto text-white drop-shadow-lg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M2 12h3l3-2 4 2 6-3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+                <path d="M14 10l3 7" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+            </svg>
+        </div>
+
+        <!-- Texte superposé centré dans la hero -->
+        <div class="absolute inset-0 flex items-center justify-center">
+            <div class="text-center px-6">
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-light text-white drop-shadow-md">Voyagez simplement</h1>
+                <p class="mt-4 text-lg md:text-xl text-white/90 max-w-2xl mx-auto">Réservez vos vols en quelques clics — service simple, transparent et fiable.</p>
+                <div class="mt-8 flex justify-center gap-4">
+                    <a href="{{ path('app_ticket_index') }}" class="px-6 py-3 bg-white text-slate-900 rounded-lg font-medium shadow-md hover:shadow-lg transition">Réserver un vol</a>
+                    <a href="#features" class="px-6 py-3 bg-white/10 text-white rounded-lg font-medium border border-white/20 hover:bg-white/20 transition">En savoir plus</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="mb-20">
+                <h2 class="text-5xl font-light text-slate-900 mb-4">
+                    Pourquoi SkyAir
+                </h2>
+                <p class="text-lg text-slate-600 font-light">Simplicité et transparence au cœur de notre service</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="space-y-4">
+                    <div class="text-4xl">✈️</div>
+                    <h3 class="text-2xl font-medium text-slate-900">Simple à utiliser</h3>
+                    <p class="text-slate-600 font-light leading-relaxed">Interface intuitive pour réserver votre vol en quelques secondes.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="text-4xl">💰</div>
+                    <h3 class="text-2xl font-medium text-slate-900">Tarifs honnêtes</h3>
+                    <p class="text-slate-600 font-light leading-relaxed">Pas de frais cachés. Le prix que vous voyez est le prix que vous payez.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="text-4xl">🛡️</div>
+                    <h3 class="text-2xl font-medium text-slate-900">Sécurisé et fiable</h3>
+                    <p class="text-slate-600 font-light leading-relaxed">Tous vos paiements et données sont protégés par les meilleures normes de sécurité.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="mb-16">
+                <h2 class="text-5xl font-light text-slate-900 mb-4">
+                    Destinations populaires
+                </h2>
+                <p class="text-lg text-slate-600 font-light">Les plus belles villes du monde vous attendent</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Destination 1: Paris -->
+                <a href="{{ path('app_ticket_index') }}" class="group bg-white rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col h-full">
+                    <div class="relative h-64 overflow-hidden flex-shrink-0">
+                        <img src="{{ asset('images/paris.webp') }}" alt="Paris" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                            <h3 class="text-2xl font-medium">Paris</h3>
+                            <p class="text-sm text-white/90">La ville de la lumière</p>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-semibold text-slate-900">À partir de 199€</span>
+                            <span class="text-sm text-slate-500">3h 30min</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Destination 2: Londres -->
+                <a href="{{ path('app_ticket_index') }}" class="group bg-white rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col h-full">
+                    <div class="relative h-64 overflow-hidden flex-shrink-0">
+                        <img src="{{ asset('images/londres.jpg') }}" alt="Londres" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                            <h3 class="text-2xl font-medium">Londres</h3>
+                            <p class="text-sm text-white/90">Le cœur du Royaume-Uni</p>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-semibold text-slate-900">À partir de 129€</span>
+                            <span class="text-sm text-slate-500">1h 15min</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Destination 3: New York -->
+                <a href="{{ path('app_ticket_index') }}" class="group bg-white rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col h-full">
+                    <div class="relative h-64 overflow-hidden flex-shrink-0">
+                        <img src="{{ asset('images/newyork.jpg') }}" alt="New York" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                            <h3 class="text-2xl font-medium">New York</h3>
+                            <p class="text-sm text-white/90">La grande pomme</p>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-semibold text-slate-900">À partir de 599€</span>
+                            <span class="text-sm text-slate-500">8h 30min</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Destination 4: Tokyo -->
+                <a href="{{ path('app_ticket_index') }}" class="group bg-white rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col h-full">
+                    <div class="relative h-64 overflow-hidden flex-shrink-0">
+                        <img src="{{ asset('images/tokyo.webp') }}" alt="Tokyo" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                            <h3 class="text-2xl font-medium">Tokyo</h3>
+                            <p class="text-sm text-white/90">Métropole futuriste</p>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-semibold text-slate-900">À partir de 899€</span>
+                            <span class="text-sm text-slate-500">12h 45min</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Destination 5: Dubai -->
+                <a href="{{ path('app_ticket_index') }}" class="group bg-white rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col h-full">
+                    <div class="relative h-64 overflow-hidden flex-shrink-0">
+                        <img src="{{ asset('images/dubai.jpg') }}" alt="Dubai" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                            <h3 class="text-2xl font-medium">Dubai</h3>
+                            <p class="text-sm text-white/90">Luxe et modernité</p>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-semibold text-slate-900">À partir de 449€</span>
+                            <span class="text-sm text-slate-500">6h 30min</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Destination 6: Barcelone -->
+                <a href="{{ path('app_ticket_index') }}" class="group bg-white rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col h-full">
+                    <div class="relative h-64 overflow-hidden flex-shrink-0">
+                        <img src="{{ asset('images/barcelone.jpg') }}" alt="Barcelone" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                            <h3 class="text-2xl font-medium">Barcelone</h3>
+                            <p class="text-sm text-white/90">Architecture et art</p>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-semibold text-slate-900">À partir de 249€</span>
+                            <span class="text-sm text-slate-500">2h 15min</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+            <h2 class="text-5xl font-light text-slate-900 mb-6">
+                Prêt à partir ?
+            </h2>
+            <p class="text-xl text-slate-600 font-light mb-8 leading-relaxed">
+                Réservez maintenant et partez à l'aventure.
+            </p>
+            <a href="{{ path('app_ticket_index') }}" class="inline-flex items-center px-8 py-4 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800 transition-colors">
+                Réserver un vol
+            </a>
+        </div>
+    </section>
+{% endblock %}

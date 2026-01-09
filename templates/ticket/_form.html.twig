@@ -1,0 +1,43 @@
+{{ form_start(form, { attr: { class: 'space-y-6' } }) }}
+    <div>
+        {{ form_label(form.flightNumber, null, { label_attr: { class: 'block text-sm font-medium text-slate-700 mb-2' } }) }}
+        {{ form_widget(form.flightNumber, { attr: { class: 'w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition' } }) }}
+        <div class="form-error-message">{{ form_errors(form.flightNumber) }}</div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div>
+            {{ form_label(form.departure, null, { label_attr: { class: 'block text-sm font-medium text-slate-700 mb-2' } }) }}
+            {{ form_widget(form.departure, { attr: { class: 'w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition' } }) }}
+            <div class="form-error-message">{{ form_errors(form.departure) }}</div>
+        </div>
+
+        <div>
+            {{ form_label(form.arrival, null, { label_attr: { class: 'block text-sm font-medium text-slate-700 mb-2' } }) }}
+            {{ form_widget(form.arrival, { attr: { class: 'w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition' } }) }}
+            <div class="form-error-message">{{ form_errors(form.arrival) }}</div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div>
+            {{ form_label(form.departureDate, null, { label_attr: { class: 'block text-sm font-medium text-slate-700 mb-2' } }) }}
+            {{ form_widget(form.departureDate, { attr: { class: 'w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition' } }) }}
+            <div class="form-error-message">{{ form_errors(form.departureDate) }}</div>
+        </div>
+
+        <div>
+            {{ form_label(form.price, null, { label_attr: { class: 'block text-sm font-medium text-slate-700 mb-2' } }) }}
+            {{ form_widget(form.price, { attr: { class: 'w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition' } }) }}
+            <div class="form-error-message">{{ form_errors(form.price) }}</div>
+        </div>
+    </div>
+
+    {{ form_rest(form) }}
+
+    <div class="pt-2 flex flex-col sm:flex-row items-center justify-end gap-3">
+        <button class="inline-flex items-center justify-center px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded-lg transition-colors">
+            {{ button_label|default('Enregistrer') }}
+        </button>
+    </div>
+{{ form_end(form) }}

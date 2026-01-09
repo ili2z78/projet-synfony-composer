@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}SkyAir - Accueil{% endblock %}
+
+{% block body %}
+<h1>Bienvenue sur SkyAir ✈️</h1>
+<p>Votre site de billets d’avion est prêt à décoller !</p>
+
+{% if app.user %}
+    <p>Connecté en tant que {{ app.user.email }}</p>
+    <a href="{{ path('profile_show') }}">Mon profil</a>
+{% else %}
+    <a href="{{ path('app_login') }}">Connexion</a>
+    <a href="{{ path('app_register') }}">Créer un compte</a>
+{% endif %}
+
+<h2>Navigation rapide</h2>
+<ul>
+    <li><a href="{{ path('ticket_list') }}">Liste des billets</a></li>
+    <li><a href="{{ path('contact') }}">Contact</a></li>
+    <li><a href="{{ path('legal_mentions') }}">Mentions légales</a></li>
+</ul>
+{% endblock %}

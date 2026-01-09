@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail du billet - SkyAir{% endblock %}
+
+{% block body %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="bg-white rounded-2xl overflow-hidden">
+        <div class="px-8 py-8 border-b border-slate-200">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
+                <div>
+                    <h1 class="text-3xl font-light text-slate-900">Vol {{ ticket.flightNumber }}</h1>
+                    <p class="mt-1 text-sm text-slate-500">Billet #{{ ticket.id }}</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="{{ path('app_ticket_edit', {'id': ticket.id}) }}" class="inline-flex items-center px-4 py-2 rounded-lg bg-slate-100 text-slate-900 hover:bg-slate-200 font-medium text-sm transition-colors">
+                        Modifier
+                    </a>
+                    {{ include('ticket/_delete_form.html.twig') }}
+                </div>
+            </div>
+        </div>
+
+        <div class="p-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="bg-white border border-slate-200 rounded-xl p-5 hover:border-slate-300 transition">
+                    <div class="text-xs font-medium text-slate-500 uppercase tracking-wider">Itinéraire</div>
+                    <div class="mt-2 text-lg text-slate-900">
+                        {{ ticket.departure }} <span class="text-slate-400">→</span> {{ ticket.arrival }}
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-5 hover:border-slate-300 transition">
+                    <div class="text-xs font-medium text-slate-500 uppercase tracking-wider">Départ</div>
+                    <div class="mt-2 text-lg text-slate-900">
+                        {{ ticket.departureDate ? ticket.departureDate|date('d/m/Y H:i') : 'N/A' }}
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-5 hover:border-slate-300 transition">
+                    <div class="text-xs font-medium text-slate-500 uppercase tracking-wider">Prix</div>
+                    <div class="mt-2 text-lg text-slate-900">{{ ticket.price }} €</div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-5 hover:border-slate-300 transition">
+                    <div class="text-xs font-medium text-slate-500 uppercase tracking-wider">Statut</div>
+                    <div class="mt-2">
+                        {% if ticket.reservedBy %}
+                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-sm font-medium">Réservé</span>
+                        {% else %}
+                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-green-50 text-green-700 text-sm font-medium">Disponible</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8">
+                <a href="{{ path('app_ticket_index') }}" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+                    ← Retour à la liste
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

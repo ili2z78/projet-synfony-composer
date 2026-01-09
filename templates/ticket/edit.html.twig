@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un billet - SkyAir{% endblock %}
+
+{% block body %}
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="bg-white rounded-2xl overflow-hidden">
+        <div class="px-8 py-8 border-b border-slate-200">
+            <h1 class="text-3xl font-light text-slate-900">Modifier le billet</h1>
+            <p class="mt-1 text-sm text-slate-500">Mettez à jour les informations du vol.</p>
+        </div>
+
+        <div class="p-8">
+            {{ include('ticket/_form.html.twig', { button_label: 'Enregistrer les modifications' }) }}
+
+            <div class="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <a href="{{ path('app_ticket_index') }}" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+                    ← Retour à la liste
+                </a>
+
+                <div>
+                    {{ include('ticket/_delete_form.html.twig') }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
